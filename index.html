@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Tesla Navigation</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- Map -->
+  <div id="map"></div>
+
+  <!-- Top Next-Turn Banner (visible during navigation) -->
+  <div id="next-turn" class="hidden">
+    <div class="turn-distance" id="turn-distance">0.5 mi</div>
+    <div class="turn-instruction" id="turn-instruction">Turn right</div>
+    <div class="turn-road" id="turn-road">onto Main St</div>
+  </div>
+
+  <!-- Search Bar -->
+  <div id="search-container">
+    <input type="text" id="search-input" placeholder="Search destination" autocomplete="off">
+    <button id="search-clear" class="hidden">✕</button>
+    <div id="search-results" class="hidden"></div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <div id="bottom-bar">
+    <div id="idle-view">
+      <button id="locate-btn" class="icon-btn" title="My location">📍</button>
+      <button id="home-btn" class="quick-dest">🏠 Home</button>
+      <button id="work-btn" class="quick-dest">💼 Work</button>
+      <button id="recent-btn" class="quick-dest">🕐 Recent</button>
+    </div>
+    <div id="route-view" class="hidden">
+      <div class="route-summary">
+        <div class="eta" id="eta">--</div>
+        <div class="details">
+          <span id="remaining-time">--</span> • <span id="remaining-dist">--</span>
+        </div>
+      </div>
+      <button id="start-nav-btn" class="primary-btn">Start</button>
+      <button id="cancel-route-btn" class="secondary-btn">Cancel</button>
+    </div>
+    <div id="nav-view" class="hidden">
+      <div class="nav-summary">
+        <div class="arrival" id="nav-arrival">Arrive 6:42 PM</div>
+        <div class="remaining">
+          <span id="nav-time">45 min</span> • <span id="nav-dist">28 mi</span>
+        </div>
+      </div>
+      <button id="end-nav-btn" class="danger-btn">End</button>
+    </div>
+  </div>
+
+  <!-- Speed display (optional, top left when driving) -->
+  <div id="speed-display" class="hidden">
+    <span id="speed-value">0</span>
+    <span class="unit">mph</span>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
