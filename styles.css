@@ -341,3 +341,159 @@ html, body, #app {
   }
   #bottom-bar { width: 500px; }
 }
+/* ===== 3D 2006 Acura RL chase-cam overlay ===== */
+#car3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 230px;
+  height: 230px;
+  pointer-events: none;
+  z-index: 650;
+  transform: translate(-50%, -50%);
+  display: none;
+}
+#car3d.active { display: block; }
+
+/* ===== Forward proximity toggle ===== */
+#proximity-toggle {
+  position: absolute;
+  left: 12px;
+  bottom: calc(108px + var(--safe-bottom));
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+  backdrop-filter: blur(16px);
+}
+#proximity-toggle .prox-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #666;
+}
+#proximity-toggle.on {
+  border-color: #3E6AE1;
+  box-shadow: 0 0 0 2px rgba(62,106,225,0.45), 0 4px 18px rgba(0,0,0,0.45);
+}
+#proximity-toggle.on .prox-dot { background: #22c55e; }
+
+/* Picture-in-picture forward camera, right side under the search bar */
+#proximity-pip {
+  position: absolute;
+  top: calc(84px + var(--safe-top));
+  right: 12px;
+  width: 156px;
+  z-index: 24;
+  background: rgba(10,10,10,0.88);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+#proximity-pip .pip-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 6px 8px 4px;
+  color: #dbe4ff;
+}
+.pip-video-wrap { position: relative; }
+#proximity-video {
+  display: block;
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+  background: #000;
+}
+.pip-zones {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: linear-gradient(transparent, rgba(0,0,0,0.72));
+}
+.pip-zones span {
+  flex: 1;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  padding: 10px 0 4px;
+  border-top: 2px solid transparent;
+}
+.pip-zones span.hot {
+  color: #fff;
+  background: rgba(227, 25, 55, 0.55);
+  border-top-color: #ff3b4e;
+}
+
+/* Full-screen flashing red border */
+#proximity-border {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3000;
+  border: 0 solid rgba(227, 25, 55, 0);
+  box-sizing: border-box;
+}
+#proximity-border.flash {
+  animation: prox-border-flash 0.7s ease-in-out infinite;
+}
+@keyframes prox-border-flash {
+  0%, 100% { border-width: 6px; border-color: rgba(227, 25, 55, 0.15); box-shadow: inset 0 0 0 0 rgba(227,25,55,0); }
+  50% { border-width: 10px; border-color: rgba(255, 40, 60, 0.95); box-shadow: inset 0 0 40px rgba(227, 25, 55, 0.45); }
+}
+
+#proximity-alert {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  z-index: 3100;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(180, 12, 32, 0.92);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 16px 10px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 28px rgba(227, 25, 55, 0.55);
+  animation: prox-pulse 0.8s ease-in-out infinite;
+}
+#proximity-alert .alert-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: #c1122c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+@keyframes prox-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@media (max-width: 420px) {
+  #car3d { width: 200px; height: 200px; }
+  #proximity-pip { width: 138px; }
+  #proximity-video { height: 96px; }
+}
+

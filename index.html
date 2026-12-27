@@ -63,11 +63,40 @@
     <span class="unit">mph</span>
   </div>
 
+
+  <!-- 3D 2006 Acura RL chase-cam overlay (pointer-events none so map gestures pass through) -->
+  <canvas id="car3d" aria-hidden="true"></canvas>
+
+  <!-- Forward-facing proximity warning (road ahead through the windshield) -->
+  <button id="proximity-toggle" type="button" aria-pressed="false" title="Forward proximity alerts">
+    <span class="prox-dot"></span>
+    <span id="proximity-toggle-label">Proximity Off</span>
+  </button>
+
+  <div id="proximity-pip" class="hidden" aria-hidden="true">
+    <div class="pip-title">Forward Cam · Road Ahead</div>
+    <div class="pip-video-wrap">
+      <video id="proximity-video" playsinline muted autoplay></video>
+      <div class="pip-zones">
+        <span data-zone="left">Left</span>
+        <span data-zone="ahead">Ahead</span>
+        <span data-zone="right">Right</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="proximity-border" aria-hidden="true"></div>
+  <div id="proximity-alert" class="hidden" role="alert">
+    <span class="alert-icon">!</span>
+    <span id="proximity-alert-text">Car close ahead</span>
+  </div>
+
   <!-- Toast -->
   <div id="toast"></div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
