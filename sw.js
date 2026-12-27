@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tesla-nav-v2';
+const CACHE_NAME = 'tesla-nav-v3';
 const urlsToCache = [
   './',
   './index.html',

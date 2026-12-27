@@ -294,6 +294,18 @@ html, body, #app {
 }
 
 /* Leaflet overrides for dark Tesla look */
+/* Dark night-mode map: invert only the tile pane so the light OSM tiles
+   render dark, while the route line (overlay pane), markers, attribution,
+   zoom controls and UI stay in their original colors. */
+.leaflet-container {
+  background: #0d0d0d;
+}
+
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(1.1);
+  -webkit-filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(1.1);
+}
+
 .leaflet-control-attribution {
   background: rgba(0,0,0,0.6) !important;
   color: #888 !important;
