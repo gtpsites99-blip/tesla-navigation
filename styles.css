@@ -346,8 +346,8 @@ html, body, #app {
   position: absolute;
   left: 0;
   top: 0;
-  width: 230px;
-  height: 230px;
+  width: 120px;
+  height: 120px;
   pointer-events: none;
   z-index: 650;
   transform: translate(-50%, -50%);
@@ -492,7 +492,6 @@ html, body, #app {
 }
 
 @media (max-width: 420px) {
-  #car3d { width: 200px; height: 200px; }
   #proximity-pip { width: 138px; }
   #proximity-video { height: 96px; }
 }

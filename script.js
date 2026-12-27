@@ -605,7 +605,7 @@ function makeAcuraRL() {
 
   const shadow = new THREE.Mesh(
     new THREE.CircleGeometry(1.55, 28),
-    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.06, depthWrite: false })
   );
   shadow.rotation.x = -Math.PI / 2;
   shadow.scale.set(0.72, 1.45, 1);
@@ -624,7 +624,7 @@ function initCar3D() {
   }
   try {
     const THREE = window.THREE;
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
     renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
@@ -644,6 +644,7 @@ function initCar3D() {
     scene.add(fill);
 
     const car = makeAcuraRL();
+    car.scale.setScalar(0.59);
     scene.add(car);
 
     canvas.addEventListener('webglcontextlost', (e) => {
@@ -656,7 +657,7 @@ function initCar3D() {
     canvas.classList.add('active');
     if (userMarker) userMarker.setOpacity(0);
 
-    map.on('move zoom viewreset resize zoomend moveend', positionCarCanvas);
+    map.on('move zoom zoomanim viewreset resize zoomend moveend', positionCarCanvas);
     window.addEventListener('resize', () => { resizeCarCanvas(); positionCarCanvas(); });
 
     const loop = () => {
@@ -688,7 +689,8 @@ function fallbackToDot() {
 
 function resizeCarCanvas() {
   if (!car3d) return;
-  const size = window.innerWidth < 420 ? 200 : 230;
+  // Fixed CSS size so the car stays the same screen size at every map zoom.
+  const size = 120;
   car3d.canvas.style.width = size + 'px';
   car3d.canvas.style.height = size + 'px';
   car3d.renderer.setSize(size, size, false);
@@ -698,7 +700,21 @@ function resizeCarCanvas() {
 
 function positionCarCanvas() {
   if (!car3d || !map || !carLatLng) return;
-  const pt = map.latLngToContainerPoint(carLatLng);
+  const latlng = L.latLng(carLatLng[0], carLatLng[1]);
+  let pt = null;
+  // During Leaflet zoom animations the map pane is CSS-transformed.
+  // Follow that transform so the fixed-size car stays locked on the GPS point.
+  const pane = map.getPane && map.getPane('mapPane');
+  if (pane && map._animatingZoom) {
+    const layerPt = map.latLngToLayerPoint(latlng);
+    const tr = getComputedStyle(pane).transform;
+    if (tr && tr !== 'none') {
+      const m = new DOMMatrix(tr);
+      const p = m.transformPoint(new DOMPoint(layerPt.x, layerPt.y));
+      pt = L.point(p.x, p.y);
+    }
+  }
+  if (!pt) pt = map.latLngToContainerPoint(latlng);
   car3d.canvas.style.left = pt.x + 'px';
   car3d.canvas.style.top = pt.y + 'px';
 }
