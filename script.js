@@ -44,11 +44,10 @@ function init() {
     attributionControl: true
   }).setView([30.2672, -97.7431], 13); // Default Austin
 
-  // Dark-friendly tiles (Carto Dark Matter)
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
-    maxZoom: 20
+  // Keyless OpenStreetMap tiles (no API key required)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
   }).addTo(map);
 
   // User marker
